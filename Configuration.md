@@ -174,7 +174,9 @@ php core/blink config:check
 
 `config:list` shows every setting with its type, value, where the value came from and which variable fills it. `--changed` narrows it to what differs from blink's defaults, which is usually the interesting part of a deployment.
 
-`config:check` reports directories that cannot be written to and secrets left empty, and exits 1 when it finds anything. Worth running after a deploy.
+`config:check` separates what is wrong from what is only worth mentioning. A **problem** is a directory blink cannot write to, and it will fail the first time something needs it; `config:check` exits 1 when it finds one. A **note** is an empty secret, which may simply be one this deployment has no use for — a SQLite site has no `DB_PASS` to set — so notes never fail the command. `--quiet` leaves them out.
+
+Worth running after a deploy.
 
 
 # Blink's settings

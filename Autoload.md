@@ -20,7 +20,25 @@ For the remaining part of the name, two file shapes are tried, in this order:
 | `App\Model\Order` | `classes/Model/Order.php` | `classes/Model/Order/Order.php` |
 | `App\Ticker` | `classes/Ticker.php` | `classes/Ticker/Ticker.php` |
 
-The second shape lets a class that owns a directory of helpers sit inside it, the way `Blink\Ticker` lives beside `Ticker/Task.php`.
+
+## A class that owns a directory
+
+The second shape is the useful one. A class with parts of its own can sit **among** them rather than beside the folder holding them, and the repeated directory name is absorbed rather than added to the namespace:
+
+```
+classes/
+  Ticker/
+    Ticker.php        <- Blink\Ticker
+    Runner.php        <- Blink\Ticker\Runner
+    Pattern.php       <- Blink\Ticker\Pattern
+    Task/
+      Task.php        <- Blink\Ticker\Task
+      CommandTask.php <- Blink\Ticker\Task\CommandTask
+```
+
+`Ticker/Ticker.php` declares `Blink\Ticker`, not `Blink\Ticker\Ticker`. Nothing in the file changes between the two shapes: the namespace declaration is the same either way, so moving a class from `Ticker.php` into `Ticker/Ticker.php` needs nothing but the move.
+
+Blink itself keeps every class that owns a directory in this shape, which is why `Blink\Model`, `Blink\Essence`, `Blink\Console\Command` and the rest live one level in. Do the same in an application or don't; the autoloader finds either.
 
 A file that loads without defining the class throws `ClassNotDefined`, naming the file, which is what a typo in a class name looks like from the outside.
 
