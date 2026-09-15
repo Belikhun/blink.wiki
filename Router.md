@@ -71,7 +71,7 @@ Router::GET("/org/{org}/user/{id}", function (int $id, Request $request, string 
 # The request
 
 ```php
-use Blink\Http\Request\Request;
+use Blink\Http\Request;
 
 Router::POST("/search", function (Request $request) {
 	$term = $request -> param("q", TYPE_TEXT, default: "");

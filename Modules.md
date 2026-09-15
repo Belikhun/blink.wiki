@@ -58,6 +58,7 @@ Blink boots modules in two passes. Every module goes through the first before an
 
 | Phase | When | What belongs here |
 |----|----|----|
+| `config()` | Before anything else, on every module | Config classes the module ships, registered and filled from the environment. |
 | `define()` | First, on every module | Essence bindings, the user class, layer directories. Only declarations. |
 | *schema* | Between the phases, web requests only | Terra raises any pending layer, so every module's tables exist before `attach()`. |
 | `attach()` | Second, on every module, through `Essence::call()` | Routes, middleware, listeners, anything that needs the bindings every module declared. |

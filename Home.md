@@ -82,6 +82,7 @@ php core/blink route:list
 | **[Lightrail](Lightrail)** | The event bus |
 | **[Console](Console)** | Commands, and writing your own |
 | **[Terra](Terra)** | Schema and migrations |
+| **[Files](Files)** | Stored files, dedup and file stores |
 | **[Ticker](Ticker)** | Background work and scheduling |
 | **[Trace](Trace)** | The audit log |
 | **[Lock](Lock)** | Named locks across processes |

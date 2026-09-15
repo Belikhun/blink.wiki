@@ -14,6 +14,7 @@
 * [Model](Model)
 * [Query Engine](Query-Engine)
 * [Terra](Terra)
+* [Files](Files)
 
 **Work**
 * [Lightrail](Lightrail)
